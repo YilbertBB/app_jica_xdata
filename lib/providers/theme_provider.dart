@@ -1,0 +1,27 @@
+import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
+
+class ThemeProvider with ChangeNotifier {
+  ThemeMode _themeMode = ThemeMode.light;
+
+  ThemeMode get themeMode => _themeMode;
+  bool get isDarkMode => _themeMode == ThemeMode.dark;
+
+  void setThemeMode(ThemeMode mode) {
+    _themeMode = mode;
+    notifyListeners();
+  }
+
+  void toggleTheme() {
+    _themeMode = _themeMode == ThemeMode.light
+        ? ThemeMode.dark
+        : ThemeMode.light;
+    notifyListeners();
+  }
+
+  ThemeData get currentTheme {
+    return _themeMode == ThemeMode.dark
+        ? AppTheme.darkTheme
+        : AppTheme.lightTheme;
+  }
+}
